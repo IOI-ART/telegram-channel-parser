@@ -1,6 +1,6 @@
 {
-  "name": "parser_tg_chanels",
-  "private": true,
+  "name": "telegram-channel-parser",
+  "private": false,
   "scripts": {
     "tdata:convert": "node scripts/tdata-to-telethon.mjs"
   },
