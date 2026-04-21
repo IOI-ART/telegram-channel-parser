@@ -1,0 +1,4 @@
+-r requirements.txt
+# Для команды `import-tdata` — конвертация сессии Telegram Desktop в Telethon.
+# Тянет PyQt5, поэтому вынесено в отдельный файл: обычным пользователям не нужно.
+opentele>=1.15,<2.0

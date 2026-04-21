@@ -1,0 +1,15 @@
+.env
+session/
+data/
+config/
+channels.txt
+CLAUDE.md
+.claude/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.DS_Store
+ревью.md

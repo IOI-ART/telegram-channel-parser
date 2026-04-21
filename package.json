@@ -1,0 +1,11 @@
+{
+  "name": "parser_tg_chanels",
+  "private": true,
+  "scripts": {
+    "tdata:convert": "node scripts/tdata-to-telethon.mjs"
+  },
+  "dependencies": {
+    "@mtcute/convert": "0.29.6",
+    "@mtcute/node": "0.29.6"
+  }
+}
