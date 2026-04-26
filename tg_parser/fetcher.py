@@ -68,8 +68,8 @@ class _TqdmReporter:
             self._pbar.update(1)
 
     def on_flood_wait(self, seconds: int) -> None:
-        # logger already writes a warning, no need to duplicate
-        pass
+        if self._pbar is not None:
+            tqdm.write(f"FloodWait: ждём {seconds} сек")
 
     def on_finish(self, result: SyncResult) -> None:
         if self._pbar is not None:
@@ -156,9 +156,10 @@ async def _safe_iter_messages(
             return
         except FloodWaitError as e:
             wait = e.seconds + 1
-            log.warning("FloodWait: ждём %d сек", wait)
             if on_flood_wait is not None:
                 on_flood_wait(wait)
+            else:
+                log.warning("FloodWait: ждём %d сек", wait)
             await asyncio.sleep(wait)
             # resume from the last received id
             if last_id:
@@ -194,7 +195,7 @@ async def sync_channel(
 
     iter_kwargs: dict = {"reverse": False}  # newest to oldest
     if mode.all_history:
-        pass
+        iter_kwargs["reverse"] = True # go from old to new, so we can save state.
     elif mode.date_from or mode.date_to:
         if mode.date_to:
             iter_kwargs["offset_date"] = mode.date_to
@@ -203,6 +204,7 @@ async def sync_channel(
         pass
     else:
         # incremental: only messages with id > last_message_id
+        iter_kwargs["reverse"] = True # To allow resuming, fetch from old to new
         if ch.last_message_id:
             iter_kwargs["min_id"] = ch.last_message_id
 

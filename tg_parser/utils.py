@@ -34,7 +34,7 @@ def slugify(value: str, fallback: str = "channel") -> str:
     for ch in value.lower():
         out.append(_CYRILLIC_MAP.get(ch, ch))
     text = "".join(out)
-    text = _UNSAFE_FS.sub("_", text, )
+    text = _UNSAFE_FS.sub("_", text)
     text = text.strip("._-")
     return text or fallback
 

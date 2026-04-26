@@ -43,11 +43,14 @@ def save_post(
     force: bool = False,
 ) -> bool:
     """Write JSON post. Returns True if the file was created/overwritten."""
+    import os
     path = post_path(slug, date, msg_id)
     if path.exists() and not force:
         return False
-    path.write_text(
+    tmp_path = path.with_suffix(".json.tmp")
+    tmp_path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2, default=str),
         encoding="utf-8",
     )
+    os.replace(tmp_path, path)
     return True
